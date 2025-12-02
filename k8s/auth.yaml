@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-resiliente
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth-app
+  template:
+    metadata:
+      labels:
+        app: auth-app
+    spec:
+      containers:
+      - name: mi-contenedor-auth
+        image: ms-auth:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 4000

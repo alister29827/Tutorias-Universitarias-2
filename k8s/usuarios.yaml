@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: usuarios-resiliente
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: usuarios-app
+  template:
+    metadata:
+      labels:
+        app: usuarios-app
+    spec:
+      containers:
+      - name: mi-contenedor-usuarios
+        image: ms-usuarios:v1   # La imagen que acabas de construir
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 3001   # OJO: Usuarios usa el 3001

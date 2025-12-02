@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tutorias-resiliente
+spec:
+  replicas: 1  # <--- LA ORDEN SUPREMA: "Mantén 1 vivo siempre"
+  selector:
+    matchLabels:
+      app: tutorias-app
+  template:
+    metadata:
+      labels:
+        app: tutorias-app
+    spec:
+      containers:
+      - name: mi-contenedor
+        image: ms-tutorias:v1  # La imagen que acabas de crear
+        imagePullPolicy: Never # IMPORTANTE: Le dice "Usa la local, no busques en internet"
+        ports:
+        - containerPort: 3000

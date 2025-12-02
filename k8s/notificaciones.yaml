@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notificaciones-resiliente
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notificaciones-app
+  template:
+    metadata:
+      labels:
+        app: notificaciones-app
+    spec:
+      containers:
+      - name: mi-contenedor-notificaciones
+        image: ms-notificaciones:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 3003

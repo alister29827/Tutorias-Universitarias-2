@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agenda-resiliente
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agenda-app
+  template:
+    metadata:
+      labels:
+        app: agenda-app
+    spec:
+      containers:
+      - name: mi-contenedor-agenda
+        image: ms-agenda:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 3002
